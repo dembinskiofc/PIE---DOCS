@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Formatação Google Docs - Padrão ABNT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Simulação REALISTA do Google Docs */
+        .google-docs-interface {
+            background: #f9fbfd;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15);
+        }
+
+        .docs-toolbar {
+            background: #edf2fa;
+            border-bottom: 1px solid #c6c6c6;
+            padding: 8px 16px;
+        }
+
+        .docs-menu-bar {
+            background: white;
+            border-bottom: 1px solid #c6c6c6;
+            padding: 0 16px;
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .docs-menu-item {
+            padding: 8px 4px;
+            color: #444;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .docs-menu-item:hover {
+            background: #f1f3f4;
+        }
+
+        /* Container do Documento */
+        .document-container {
+            background: #f0f0f0;
+            padding: 2cm;
+            overflow: auto;
+            max-height: 900px;
+        }
+
+        /* Simulação da Folha A4 EDITÁVEL */
+        .a4-paper {
+            width: 21cm;
+            min-height: 29.7cm;
+            background: white;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+            padding-top: 3cm;
+            padding-bottom: 2cm;
+            padding-left: 3cm;
+            padding-right: 2cm;
+            position: relative;
+            outline: none;
+            transition: padding 0.3s ease;
+        }
+
+        /* Cabeçalho */
+        .document-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1.5cm;
+            background: rgba(240, 240, 240, 0.3);
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10pt;
+            color: #666;
+            padding: 0 3cm;
+        }
+
+        /* Rodapé */
+        .document-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1.5cm;
+            background: rgba(240, 240, 240, 0.3);
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10pt;
+            color: #666;
+            padding: 0 3cm;
+        }
+
+        /* Régua Superior */
+        .ruler-horizontal {
+            position: absolute;
+            top: 2.5cm;
+            left: 0;
+            right: 0;
+            height: 0.5cm;
+            background: #f1f3f4;
+            border-bottom: 1px solid #dadce0;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 3cm 0 3cm;
+        }
+
+        .ruler-marker {
+            flex: 1;
+            height: 8px;
+            border-left: 1px solid #c6c6c6;
+            font-size: 8px;
+            color: #5f6368;
+            padding-left: 2px;
+        }
+
+        /* Régua Esquerda */
+        .ruler-vertical {
+            position: absolute;
+            top: 0;
+            left: 2.5cm;
+            bottom: 0;
+            width: 0.5cm;
+            background: #f1f3f4;
+            border-right: 1px solid #dadce0;
+        }
+
+        /* Área editável */
+        .editable-content {
+            min-height: 23.7cm;
+            outline: none;
+            cursor: text;
+        }
+
+        .editable-content:focus {
+            outline: none;
+        }
+
+        .doc-title {
+            font-family: Arial, sans-serif;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: #000;
+            outline: none;
+        }
+
+        .doc-paragraph {
+            font-family: Arial, sans-serif;
+            font-size: 12pt;
+            text-align: justify;
+            line-height: 1.5;
+            color: #000;
+            text-indent: 1.25cm;
+            margin-bottom: 0;
+            outline: none;
+        }
+
+        /* Indicadores de Margem */
+        .margin-indicator {
+            position: absolute;
+            border: 1px dashed rgba(66, 133, 244, 0.4);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .margin-label {
+            font-size: 9px;
+            color: #4285f4;
+            font-weight: 600;
+            background: rgba(255,255,255,0.9);
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+
+        /* Botões de Controle */
+        .control-button {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .control-button:hover {
+            background: #1557b0;
+        }
+
+        .control-button.secondary {
+            background: white;
+            color: #1a73e8;
+            border: 1px solid #dadce0;
+        }
+
+        .control-button.secondary:hover {
+            background: #f8f9fa;
+        }
+
+        /* Toolbar Buttons */
+        .toolbar-btn {
+            background: white;
+            border: 1px solid #dadce0;
+            border-radius: 2px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #444;
+            transition: all 0.2s;
+        }
+
+        .toolbar-btn:hover {
+            background: #f1f3f4;
+            border-color: #c6c6c6;
+        }
+
+        .toolbar-btn.active {
+            background: #e8f0fe;
+            border-color: #4285f4;
+            color: #1967d2;
+            font-weight: bold;
+        }
+
+        /* Select Dropdown */
+        .toolbar-select {
+            background: white;
+            border: 1px solid #dadce0;
+            border-radius: 2px;
+            padding: 6px 8px;
+            font-size: 13px;
+            color: #444;
+            cursor: pointer;
+        }
+
+        /* Área editável com suporte a formatação */
+        [contenteditable="true"] {
+            outline: none;
+            cursor: text;
+        }
+
+        [contenteditable="true"]:focus {
+            outline: 2px solid rgba(66, 133, 244, 0.3);
+            outline-offset: 2px;
+        }
+
+        [contenteditable="true"] strong,
+        [contenteditable="true"] b {
+            font-weight: bold !important;
+        }
+
+        [contenteditable="true"] em,
+        [contenteditable="true"] i {
+            font-style: italic !important;
+        }
+
+        [contenteditable="true"] u {
+            text-decoration: underline !important;
+        }
+
+        .step-badge {
+            background: #1a73e8;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Animação de pulso para indicador */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Feedback rápido */
+        #quickFeedback {
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        /* Animação de destaque */
+        @keyframes highlight {
+            0%, 100% { background: transparent; }
+            50% { background: rgba(66, 133, 244, 0.1); }
+        }
+
+        .highlight-animation {
+            animation: highlight 1.5s ease-in-out;
+        }
+
+        /* Zoom controls */
+        .zoom-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            padding: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-300 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <svg class="w-8 h-8" viewBox="0 0 48 48">
+                        <path fill="#4285F4" d="M41,10H25v28h16c0.553,0,1-0.447,1-1V11C42,10.447,41.553,10,41,10z"/>
+                        <path fill="#1A73E8" d="M25,10h-8l-2,2v26h10V10z"/>
+                        <path fill="#4285F4" d="M7,12L25,10v28L7,36c-0.553,0-1-0.447-1-1V13C6,12.447,6.447,12,7,12z"/>
+                    </svg>
+                    <h1 class="text-2xl font-medium text-gray-800">Guia de Formatação ABNT - Google Docs</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-8 space-y-12">
+
+        <!-- Introdução -->
+        <section class="bg-gradient-to-r from-blue-50 to-blue-100 border-l-4 border-blue-500 rounded-r-lg p-6 shadow-sm">
+            <h2 class="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
+                <i class="fas fa-info-circle text-blue-600"></i>
+                Sobre este Guia
+            </h2>
+            <p class="text-gray-700 mb-2">
+                Este guia interativo mostra como formatar documentos no <strong>Google Docs</strong> seguindo as normas ABNT.
+            </p>
+            <div class="bg-white/80 rounded p-4 mt-4">
+                <h3 class="font-semibold text-gray-800 mb-2">Configurações que você vai aprender:</h3>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-700">
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-check-circle text-green-600"></i>
+                        Margens: 3cm (superior/esquerda) e 2cm (inferior/direita)
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-check-circle text-green-600"></i>
+                        Fonte: Arial ou Times New Roman
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-check-circle text-green-600"></i>
+                        Tamanho: 14pt (títulos) e 12pt (texto)
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-check-circle text-green-600"></i>
+                        Espaçamento 1,5 e recuo de 1,25cm
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Painel de Controle Interativo -->
+        <section class="bg-white rounded-lg shadow-lg p-6">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">🎛️ Painel de Controle - Ajuste Tudo Aqui!</h2>
+                <p class="text-gray-600">Configure margens, cabeçalho, rodapé e veja as mudanças em tempo real</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Controle de Margens -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-5 border-2 border-blue-300">
+                    <h3 class="font-bold text-blue-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                        Margens (cm)
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Superior</label>
+                            <input type="number" id="marginTop" value="3" min="0" max="5" step="0.5" 
+                                class="w-full px-3 py-2 border-2 border-blue-300 rounded focus:border-blue-500 focus:outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Inferior</label>
+                            <input type="number" id="marginBottom" value="2" min="0" max="5" step="0.5" 
+                                class="w-full px-3 py-2 border-2 border-blue-300 rounded focus:border-blue-500 focus:outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Esquerda</label>
+                            <input type="number" id="marginLeft" value="3" min="0" max="5" step="0.5" 
+                                class="w-full px-3 py-2 border-2 border-blue-300 rounded focus:border-blue-500 focus:outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Direita</label>
+                            <input type="number" id="marginRight" value="2" min="0" max="5" step="0.5" 
+                                class="w-full px-3 py-2 border-2 border-blue-300 rounded focus:border-blue-500 focus:outline-none bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controle de Fonte e Parágrafo -->
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-5 border-2 border-green-300">
+                    <h3 class="font-bold text-green-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-font"></i>
+                        Fonte e Texto
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Família da Fonte</label>
+                            <select id="fontFamily" class="w-full px-3 py-2 border-2 border-green-300 rounded focus:border-green-500 focus:outline-none bg-white">
+                                <option value="Arial">Arial</option>
+                                <option value="Times New Roman">Times New Roman</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tamanho Título (pt)</label>
+                            <input type="number" id="titleSize" value="14" min="10" max="24" 
+                                class="w-full px-3 py-2 border-2 border-green-300 rounded focus:border-green-500 focus:outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tamanho Texto (pt)</label>
+                            <input type="number" id="textSize" value="12" min="8" max="18" 
+                                class="w-full px-3 py-2 border-2 border-green-300 rounded focus:border-green-500 focus:outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Espaçamento Linhas</label>
+                            <select id="lineSpacing" class="w-full px-3 py-2 border-2 border-green-300 rounded focus:border-green-500 focus:outline-none bg-white">
+                                <option value="1">1.0</option>
+                                <option value="1.15">1.15</option>
+                                <option value="1.5" selected>1.5</option>
+                                <option value="2">2.0</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Recuo 1ª Linha (cm)</label>
+                            <input type="number" id="textIndent" value="1.25" min="0" max="3" step="0.25" 
+                                class="w-full px-3 py-2 border-2 border-green-300 rounded focus:border-green-500 focus:outline-none bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controle de Cabeçalho e Rodapé -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-5 border-2 border-purple-300">
+                    <h3 class="font-bold text-purple-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-file-alt"></i>
+                        Cabeçalho e Rodapé
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                <input type="checkbox" id="showHeader" checked class="mr-2">
+                                Mostrar Cabeçalho
+                            </label>
+                            <input type="text" id="headerText" value="Nome da Instituição" 
+                                class="w-full px-3 py-2 border-2 border-purple-300 rounded focus:border-purple-500 focus:outline-none bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Altura Cabeçalho (cm)</label>
+                            <input type="number" id="headerHeight" value="1.5" min="0.5" max="3" step="0.5" 
+                                class="w-full px-3 py-2 border-2 border-purple-300 rounded focus:border-purple-500 focus:outline-none bg-white">
+                        </div>
+                        <div class="pt-2 border-t border-purple-300">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                <input type="checkbox" id="showFooter" checked class="mr-2">
+                                Mostrar Rodapé
+                            </label>
+                            <input type="text" id="footerText" value="Página" 
+                                class="w-full px-3 py-2 border-2 border-purple-300 rounded focus:border-purple-500 focus:outline-none bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Altura Rodapé (cm)</label>
+                            <input type="number" id="footerHeight" value="1.5" min="0.5" max="3" step="0.5" 
+                                class="w-full px-3 py-2 border-2 border-purple-300 rounded focus:border-purple-500 focus:outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Numeração</label>
+                            <select id="pageNumbering" class="w-full px-3 py-2 border-2 border-purple-300 rounded focus:border-purple-500 focus:outline-none bg-white">
+                                <option value="none">Sem numeração</option>
+                                <option value="center">Centralizado</option>
+                                <option value="right" selected>Direita</option>
+                                <option value="left">Esquerda</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="mt-6 flex flex-wrap gap-3 justify-center">
+                <button onclick="resetToABNT()" class="control-button">
+                    <i class="fas fa-undo"></i> Restaurar Padrão ABNT
+                </button>
+                <button onclick="toggleMarginIndicators()" class="control-button secondary">
+                    <i class="fas fa-ruler-combined"></i> Mostrar/Ocultar Margens
+                </button>
+                <button onclick="exportSettings()" class="control-button secondary">
+                    <i class="fas fa-download"></i> Exportar Configurações
+                </button>
+            </div>
+
+            <!-- Indicador de Atualização Automática -->
+            <div class="mt-4 text-center">
+                <div class="inline-flex items-center gap-2 bg-gradient-to-r from-green-50 to-green-100 border border-green-300 px-4 py-2 rounded-full text-sm">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="text-green-800 font-medium">
+                        <i class="fas fa-sync-alt"></i> Atualização Automática Ativada
+                    </span>
+                </div>
+                <p class="text-xs text-gray-600 mt-2">Todas as alterações são aplicadas instantaneamente no documento</p>
+            </div>
+        </section>
+
+        <!-- SIMULADOR INTERATIVO DO GOOGLE DOCS -->
+        <section class="bg-white rounded-lg shadow-lg p-8">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">📝 Simulador Interativo do Google Docs</h2>
+                <p class="text-gray-600">Experimente editar o documento abaixo e veja a formatação ABNT em tempo real!</p>
+            </div>
+
+            <!-- Interface do Google Docs -->
+            <div class="google-docs-interface">
+                <!-- Menu Bar -->
+                <div class="docs-menu-bar">
+                    <div class="docs-menu-item">Arquivo</div>
+                    <div class="docs-menu-item">Editar</div>
+                    <div class="docs-menu-item">Visualizar</div>
+                    <div class="docs-menu-item">Inserir</div>
+                    <div class="docs-menu-item">Formatar</div>
+                    <div class="docs-menu-item">Ferramentas</div>
+                    <div class="docs-menu-item">Extensões</div>
+                    <div class="docs-menu-item">Ajuda</div>
+                </div>
+
+                <!-- Toolbar -->
+                <div class="docs-toolbar">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Desfazer/Refazer -->
+                        <button class="toolbar-btn" title="Desfazer">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                        <button class="toolbar-btn" title="Refazer">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        
+                        <div class="h-6 w-px bg-gray-300 mx-1"></div>
+                        
+                        <!-- Zoom -->
+                        <select class="toolbar-select" id="zoomLevel">
+                            <option>100%</option>
+                            <option>125%</option>
+                            <option>150%</option>
+                        </select>
+                        
+                        <div class="h-6 w-px bg-gray-300 mx-1"></div>
+                        
+                        <!-- Estilo -->
+                        <select class="toolbar-select" id="styleSelect" style="min-width: 120px;">
+                            <option value="normal">Texto normal</option>
+                            <option value="title">Título 1</option>
+                        </select>
+                        
+                        <!-- Fonte -->
+                        <select class="toolbar-select" id="toolbarFontSelect" style="min-width: 140px;">
+                            <option value="Arial">Arial</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                        </select>
+                        
+                        <!-- Tamanho -->
+                        <select class="toolbar-select" id="fontSizeSelect">
+                            <option value="12">12</option>
+                            <option value="14">14</option>
+                        </select>
+                        
+                        <div class="h-6 w-px bg-gray-300 mx-1"></div>
+                        
+                        <!-- Negrito, Itálico, Sublinhado -->
+                        <button class="toolbar-btn" id="boldBtn" title="Negrito (Ctrl+B)" type="button">
+                            <strong>B</strong>
+                        </button>
+                        <button class="toolbar-btn" id="italicBtn" title="Itálico (Ctrl+I)" type="button">
+                            <em>I</em>
+                        </button>
+                        <button class="toolbar-btn" id="underlineBtn" title="Sublinhado (Ctrl+U)" type="button">
+                            <u>U</u>
+                        </button>
+                        
+                        <div class="h-6 w-px bg-gray-300 mx-1"></div>
+                        
+                        <!-- Alinhamento -->
+                        <button class="toolbar-btn" id="alignLeftBtn" title="Alinhar à esquerda">
+                            <i class="fas fa-align-left"></i>
+                        </button>
+                        <button class="toolbar-btn" id="alignCenterBtn" title="Centralizar">
+                            <i class="fas fa-align-center"></i>
+                        </button>
+                        <button class="toolbar-btn" id="alignRightBtn" title="Alinhar à direita">
+                            <i class="fas fa-align-right"></i>
+                        </button>
+                        <button class="toolbar-btn active" id="alignJustifyBtn" title="Justificar">
+                            <i class="fas fa-align-justify"></i>
+                        </button>
+                        
+                        <div class="h-6 w-px bg-gray-300 mx-1"></div>
+                        
+                        <!-- Espaçamento -->
+                        <button class="toolbar-btn" title="Espaçamento entre linhas">
+                            <i class="fas fa-text-height"></i> 1.5
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Área do Documento -->
+                <div class="document-container">
+                    <!-- Folha A4 -->
+                    <div class="a4-paper" id="editablePaper">
+                        <!-- Cabeçalho -->
+                        <div class="document-header" id="documentHeader" contenteditable="true">
+                            Nome da Instituição
+                        </div>
+
+                        <!-- Rodapé -->
+                        <div class="document-footer" id="documentFooter">
+                            <span contenteditable="true" id="footerTextContent">Página</span>
+                            <span id="pageNumber" style="margin-left: 5px;">1</span>
+                        </div>
+
+                        <!-- Indicadores de Margem -->
+                        <div class="margin-indicator" id="marginTopIndicator" style="top: 0; left: 0; right: 0; height: 3cm; border-bottom-width: 2px;">
+                            <div class="margin-label" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                Margem Superior: 3cm
+                            </div>
+                        </div>
+                        <div class="margin-indicator" id="marginBottomIndicator" style="bottom: 0; left: 0; right: 0; height: 2cm; border-top-width: 2px;">
+                            <div class="margin-label" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                Margem Inferior: 2cm
+                            </div>
+                        </div>
+                        <div class="margin-indicator" id="marginLeftIndicator" style="top: 0; left: 0; bottom: 0; width: 3cm; border-right-width: 2px;">
+                            <div class="margin-label" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-90deg); white-space: nowrap;">
+                                Margem Esquerda: 3cm
+                            </div>
+                        </div>
+                        <div class="margin-indicator" id="marginRightIndicator" style="top: 0; right: 0; bottom: 0; width: 2cm; border-left-width: 2px;">
+                            <div class="margin-label" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap;">
+                                Margem Direita: 2cm
+                            </div>
+                        </div>
+
+                        <!-- Conteúdo Editável -->
+                        <div class="editable-content" id="editableContent">
+                            <h1 class="doc-title" contenteditable="true" id="docTitle">Relatório Fictício</h1>
+                            
+                            <p class="doc-paragraph" contenteditable="true" id="docParagraph">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                            </p>
+                            
+                            <p class="doc-paragraph" contenteditable="true">
+                                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+                            </p>
+                            
+                            <p class="doc-paragraph" contenteditable="true">
+                                At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles e Info -->
+            <div class="mt-6 bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border-l-4 border-blue-500">
+                <div class="flex items-center gap-3 mb-2">
+                    <i class="fas fa-info-circle text-blue-600 text-xl"></i>
+                    <span class="font-bold text-gray-800">Como usar:</span>
+                </div>
+                <ul class="text-sm text-gray-700 space-y-1 ml-8">
+                    <li>• <strong>Ajuste os controles acima</strong> e veja as mudanças aplicadas instantaneamente</li>
+                    <li>• <strong>Clique no texto, cabeçalho ou rodapé</strong> para editar diretamente</li>
+                    <li>• <strong>Use os botões B, I, U</strong> para formatar o texto selecionado</li>
+                    <li>• <strong>As margens coloridas</strong> mostram visualmente as medidas configuradas</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Passo 1: Configuração da Página -->
+        <section id="passo1" class="bg-white rounded-lg shadow-lg p-8">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="step-badge">1</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">Configurar Margens da Página</h2>
+                    <p class="text-gray-600">Menu: Arquivo → Configuração da página</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Instruções -->
+                <div class="space-y-4">
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r">
+                        <h3 class="font-bold text-gray-800 mb-3">Como fazer:</h3>
+                        <ol class="space-y-2 text-gray-700">
+                            <li class="flex gap-2">
+                                <span class="font-bold text-blue-600">1.</span>
+                                <span>Abra seu documento no Google Docs</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="font-bold text-blue-600">2.</span>
+                                <span>Clique em <strong>Arquivo</strong> (menu superior)</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="font-bold text-blue-600">3.</span>
+                                <span>Selecione <strong>Configuração da página</strong></span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="font-bold text-blue-600">4.</span>
+                                <span>Ajuste as margens conforme os valores ao lado</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-green-50 border border-green-200 p-4 rounded">
+                        <h3 class="font-bold text-green-800 mb-2">✓ Valores das Margens (ABNT):</h3>
+                        <ul class="space-y-1 text-gray-700">
+                            <li>• <strong>Superior:</strong> 3 cm</li>
+                            <li>• <strong>Inferior:</strong> 2 cm</li>
+                            <li>• <strong>Esquerda:</strong> 3 cm</li>
+                            <li>• <strong>Direita:</strong> 2 cm</li>
+                            <li>• <strong>Papel:</strong> A4 (21 cm × 29,7 cm)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Mockup Visual -->
+                <div class="google-docs-interface">
+                    <div class="bg-white p-6 space-y-4">
+                        <h3 class="text-center text-sm font-bold text-gray-600 mb-4">Janela: Configuração da página</h3>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-gray-600 mb-1">Margem superior</label>
+                                <div class="border-2 border-blue-500 rounded px-3 py-2 bg-blue-50 font-bold text-center">3 cm</div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-600 mb-1">Margem inferior</label>
+                                <div class="border-2 border-blue-500 rounded px-3 py-2 bg-blue-50 font-bold text-center">2 cm</div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-600 mb-1">Margem esquerda</label>
+                                <div class="border-2 border-blue-500 rounded px-3 py-2 bg-blue-50 font-bold text-center">3 cm</div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-600 mb-1">Margem direita</label>
+                                <div class="border-2 border-blue-500 rounded px-3 py-2 bg-blue-50 font-bold text-center">2 cm</div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t">
+                            <label class="block text-xs text-gray-600 mb-1">Tamanho do papel</label>
+                            <div class="border border-gray-300 rounded px-3 py-2 flex justify-between items-center bg-white">
+                                <span>A4 (21 cm × 29,7 cm)</span>
+                                <i class="fas fa-caret-down text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 pt-4">
+                            <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded">Cancelar</button>
+                            <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 font-medium">OK</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Passo 2: Formatação de Fonte -->
+        <section id="passo2" class="bg-white rounded-lg shadow-lg p-8">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="step-badge">2</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">Configurar Fonte e Tamanho</h2>
+                    <p class="text-gray-600">Use a barra de ferramentas superior</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Toolbar Simulada -->
+                <div class="google-docs-interface">
+                    <div class="bg-gray-100 p-3 flex flex-wrap items-center gap-2">
+                        <select class="toolbar-select" style="min-width: 150px;">
+                            <option>Arial</option>
+                            <option>Times New Roman</option>
+                        </select>
+                        <select class="toolbar-select">
+                            <option>12</option>
+                            <option>14</option>
+                        </select>
+                        <div class="h-6 w-px bg-gray-300 mx-1"></div>
+                        <button class="toolbar-btn"><strong>B</strong></button>
+                        <button class="toolbar-btn"><em>I</em></button>
+                        <button class="toolbar-btn"><u>U</u></button>
+                    </div>
+                </div>
+
+                <!-- Cards de Instrução -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 border-2 border-blue-300 rounded-lg p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fas fa-heading text-3xl text-blue-600"></i>
+                            <h3 class="text-lg font-bold text-blue-900">Para TÍTULOS</h3>
+                        </div>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-blue-600 mt-1"></i>
+                                <span><strong>Fonte:</strong> Arial ou Times New Roman</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-blue-600 mt-1"></i>
+                                <span><strong>Tamanho:</strong> 14 pontos</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-blue-600 mt-1"></i>
+                                <span><strong>Estilo:</strong> Negrito (opcional)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-blue-600 mt-1"></i>
+                                <span><strong>Aplicar:</strong> Estilo "Título 1"</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-green-50 border-2 border-green-300 rounded-lg p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fas fa-paragraph text-3xl text-green-600"></i>
+                            <h3 class="text-lg font-bold text-green-900">Para TEXTO</h3>
+                        </div>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-600 mt-1"></i>
+                                <span><strong>Fonte:</strong> Arial ou Times New Roman</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-600 mt-1"></i>
+                                <span><strong>Tamanho:</strong> 12 pontos</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-600 mt-1"></i>
+                                <span><strong>Estilo:</strong> Normal (sem negrito)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-600 mt-1"></i>
+                                <span><strong>Aplicar:</strong> Texto normal</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Passo 3: Alinhamento e Espaçamento -->
+        <section id="passo3" class="bg-white rounded-lg shadow-lg p-8">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="step-badge">3</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">Alinhamento e Espaçamento</h2>
+                    <p class="text-gray-600">Menu: Formatar → Alinhar e recuar → Opções de recuo</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Checklist -->
+                <div class="space-y-4">
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-r">
+                        <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                            <i class="fas fa-clipboard-list text-yellow-600"></i>
+                            Checklist de Formatação
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3 bg-white p-3 rounded">
+                                <i class="fas fa-align-justify text-2xl text-blue-600 mt-1"></i>
+                                <div>
+                                    <strong class="text-gray-800">Alinhamento Justificado</strong>
+                                    <p class="text-sm text-gray-600">Texto alinhado nas duas margens</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-3 rounded">
+                                <i class="fas fa-text-height text-2xl text-blue-600 mt-1"></i>
+                                <div>
+                                    <strong class="text-gray-800">Espaçamento 1,5</strong>
+                                    <p class="text-sm text-gray-600">Entre linhas do parágrafo</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-3 rounded">
+                                <i class="fas fa-indent text-2xl text-blue-600 mt-1"></i>
+                                <div>
+                                    <strong class="text-gray-800">Recuo de 1,25 cm</strong>
+                                    <p class="text-sm text-gray-600">Primeira linha de cada parágrafo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 p-4 rounded">
+                        <h3 class="font-bold text-blue-900 mb-2">📍 Como acessar:</h3>
+                        <ol class="space-y-1 text-sm text-gray-700">
+                            <li>1. Selecione todo o texto (Ctrl+A)</li>
+                            <li>2. Menu <strong>Formatar</strong></li>
+                            <li>3. <strong>Alinhar e recuar</strong></li>
+                            <li>4. <strong>Opções de recuo</strong></li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Mockup de Diálogo -->
+                <div class="google-docs-interface">
+                    <div class="bg-gray-50 p-2 border-b flex items-center gap-2">
+                        <i class="fas fa-indent text-gray-600"></i>
+                        <span class="font-medium text-sm text-gray-700">Opções de recuo</span>
+                    </div>
+                    <div class="bg-white p-6 space-y-4">
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-2">Alinhamento</label>
+                            <div class="border-2 border-blue-500 rounded px-3 py-2 bg-blue-50 flex justify-between items-center">
+                                <span class="font-medium">Justificado</span>
+                                <i class="fas fa-caret-down text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-2">Recuo especial</label>
+                            <div class="flex gap-3">
+                                <div class="flex-1 border border-gray-300 rounded px-3 py-2 bg-white">
+                                    Primeira linha
+                                </div>
+                                <div class="w-24 border-2 border-blue-500 rounded px-3 py-2 bg-blue-50 font-bold text-center">
+                                    1,25
+                                </div>
+                            </div>
+                            <div class="text-xs text-gray-500 text-right mt-1">cm</div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-2">Espaçamento entre linhas</label>
+                            <div class="border-2 border-blue-500 rounded px-3 py-2 bg-blue-50 flex justify-between items-center">
+                                <span class="font-bold">1,5</span>
+                                <i class="fas fa-caret-down text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 pt-4 border-t">
+                            <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded">Cancelar</button>
+                            <button class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 font-medium">Aplicar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumo Final -->
+        <section class="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg shadow-lg p-8">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">✅ Resumo da Formatação ABNT</h2>
+                <p class="text-gray-600">Checklist completo para verificar seu documento</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg p-6 shadow-sm border-t-4 border-blue-500">
+                    <div class="text-3xl mb-3 text-center">📄</div>
+                    <h3 class="font-bold text-gray-800 mb-3 text-center">Página</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li>✓ Margens: 3-3-2-2 cm</li>
+                        <li>✓ Papel: A4</li>
+                        <li>✓ Orientação: Retrato</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg p-6 shadow-sm border-t-4 border-green-500">
+                    <div class="text-3xl mb-3 text-center">🔤</div>
+                    <h3 class="font-bold text-gray-800 mb-3 text-center">Fonte</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li>✓ Arial ou Times New Roman</li>
+                        <li>✓ Títulos: 14pt</li>
+                        <li>✓ Texto: 12pt</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg p-6 shadow-sm border-t-4 border-purple-500">
+                    <div class="text-3xl mb-3 text-center">📐</div>
+                    <h3 class="font-bold text-gray-800 mb-3 text-center">Parágrafo</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li>✓ Justificado</li>
+                        <li>✓ Espaçamento: 1,5</li>
+                        <li>✓ Recuo: 1,25 cm</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-white rounded-lg p-6 border-l-4 border-yellow-500">
+                <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                    <i class="fas fa-lightbulb text-yellow-500"></i>
+                    Dicas Importantes:
+                </h3>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• <strong>Salve como modelo:</strong> Após configurar, salve o documento como modelo para reutilizar</li>
+                    <li>• <strong>Aplique aos estilos:</strong> Configure os estilos "Título 1" e "Texto normal" para não precisar formatar manualmente</li>
+                    <li>• <strong>Use régua:</strong> A régua do Google Docs ajuda a visualizar margens e recuos rapidamente</li>
+                    <li>• <strong>Atalhos úteis:</strong> Ctrl+A (selecionar tudo), Ctrl+Shift+J (justificar), Ctrl+B (negrito)</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t mt-16 py-8 text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <p class="text-gray-600 mb-2">
+                <strong>Guia Interativo de Formatação Google Docs - Padrão ABNT</strong>
+            </p>
+            <p class="text-sm text-gray-500">
+                Desenvolvido para auxiliar estudantes na formatação correta de trabalhos acadêmicos
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para Interatividade -->
+    <script>
+        let marginIndicatorsVisible = true;
+        const originalTitle = "Relatório Fictício";
+        const originalParagraph = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+
+        // Aplicar configurações em tempo real - ATUALIZAÇÃO AUTOMÁTICA
+        function setupLiveUpdates() {
+            // Margens - atualização instantânea
+            document.getElementById('marginTop').addEventListener('input', function() {
+                updateMargins();
+                showQuickFeedback('Margem superior atualizada');
+            });
+            document.getElementById('marginBottom').addEventListener('input', function() {
+                updateMargins();
+                showQuickFeedback('Margem inferior atualizada');
+            });
+            document.getElementById('marginLeft').addEventListener('input', function() {
+                updateMargins();
+                showQuickFeedback('Margem esquerda atualizada');
+            });
+            document.getElementById('marginRight').addEventListener('input', function() {
+                updateMargins();
+                showQuickFeedback('Margem direita atualizada');
+            });
+
+            // Fonte e texto - atualização instantânea
+            document.getElementById('fontFamily').addEventListener('change', function() {
+                updateFont();
+                showQuickFeedback('Fonte alterada para ' + this.value);
+            });
+            document.getElementById('titleSize').addEventListener('input', function() {
+                updateTitleSize();
+                showQuickFeedback('Tamanho do título: ' + this.value + 'pt');
+            });
+            document.getElementById('textSize').addEventListener('input', function() {
+                updateTextSize();
+                showQuickFeedback('Tamanho do texto: ' + this.value + 'pt');
+            });
+            document.getElementById('lineSpacing').addEventListener('change', function() {
+                updateLineSpacing();
+                showQuickFeedback('Espaçamento: ' + this.value);
+            });
+            document.getElementById('textIndent').addEventListener('input', function() {
+                updateTextIndent();
+                showQuickFeedback('Recuo: ' + this.value + 'cm');
+            });
+
+            // Cabeçalho e rodapé - atualização instantânea
+            document.getElementById('showHeader').addEventListener('change', function() {
+                toggleHeader();
+                showQuickFeedback(this.checked ? 'Cabeçalho ativado' : 'Cabeçalho desativado');
+            });
+            document.getElementById('headerText').addEventListener('input', function() {
+                updateHeaderText();
+            });
+            document.getElementById('headerHeight').addEventListener('input', function() {
+                updateHeaderHeight();
+                showQuickFeedback('Altura do cabeçalho: ' + this.value + 'cm');
+            });
+            document.getElementById('showFooter').addEventListener('change', function() {
+                toggleFooter();
+                showQuickFeedback(this.checked ? 'Rodapé ativado' : 'Rodapé desativado');
+            });
+            document.getElementById('footerText').addEventListener('input', function() {
+                updateFooterText();
+            });
+            document.getElementById('footerHeight').addEventListener('input', function() {
+                updateFooterHeight();
+                showQuickFeedback('Altura do rodapé: ' + this.value + 'cm');
+            });
+            document.getElementById('pageNumbering').addEventListener('change', function() {
+                updatePageNumbering();
+                showQuickFeedback('Numeração: ' + this.options[this.selectedIndex].text);
+            });
+        }
+
+        // Atualizar margens
+        function updateMargins() {
+            const paper = document.getElementById('editablePaper');
+            const top = document.getElementById('marginTop').value;
+            const bottom = document.getElementById('marginBottom').value;
+            const left = document.getElementById('marginLeft').value;
+            const right = document.getElementById('marginRight').value;
+
+            paper.style.paddingTop = `${top}cm`;
+            paper.style.paddingBottom = `${bottom}cm`;
+            paper.style.paddingLeft = `${left}cm`;
+            paper.style.paddingRight = `${right}cm`;
+
+            // Atualizar indicadores
+            const topIndicator = document.getElementById('marginTopIndicator');
+            const bottomIndicator = document.getElementById('marginBottomIndicator');
+            const leftIndicator = document.getElementById('marginLeftIndicator');
+            const rightIndicator = document.getElementById('marginRightIndicator');
+
+            topIndicator.style.height = `${top}cm`;
+            topIndicator.querySelector('.margin-label').textContent = `Margem Superior: ${top}cm`;
+            
+            bottomIndicator.style.height = `${bottom}cm`;
+            bottomIndicator.querySelector('.margin-label').textContent = `Margem Inferior: ${bottom}cm`;
+            
+            leftIndicator.style.width = `${left}cm`;
+            leftIndicator.querySelector('.margin-label').textContent = `Margem Esquerda: ${left}cm`;
+            
+            rightIndicator.style.width = `${right}cm`;
+            rightIndicator.querySelector('.margin-label').textContent = `Margem Direita: ${right}cm`;
+        }
+
+        // Atualizar fonte
+        function updateFont() {
+            const font = document.getElementById('fontFamily').value;
+            const title = document.getElementById('docTitle');
+            const paragraphs = document.querySelectorAll('.doc-paragraph');
+            
+            title.style.fontFamily = font;
+            paragraphs.forEach(p => p.style.fontFamily = font);
+            
+            // Sincronizar com a toolbar
+            const toolbarFont = document.getElementById('toolbarFontSelect');
+            if (toolbarFont) {
+                toolbarFont.value = font;
+            }
+        }
+
+        // Atualizar tamanho do título
+        function updateTitleSize() {
+            const size = document.getElementById('titleSize').value;
+            document.getElementById('docTitle').style.fontSize = `${size}pt`;
+        }
+
+        // Atualizar tamanho do texto
+        function updateTextSize() {
+            const size = document.getElementById('textSize').value;
+            document.querySelectorAll('.doc-paragraph').forEach(p => {
+                p.style.fontSize = `${size}pt`;
+            });
+        }
+
+        // Atualizar espaçamento entre linhas
+        function updateLineSpacing() {
+            const spacing = document.getElementById('lineSpacing').value;
+            document.querySelectorAll('.doc-paragraph').forEach(p => {
+                p.style.lineHeight = spacing;
+            });
+        }
+
+        // Atualizar recuo
+        function updateTextIndent() {
+            const indent = document.getElementById('textIndent').value;
+            document.querySelectorAll('.doc-paragraph').forEach(p => {
+                p.style.textIndent = `${indent}cm`;
+            });
+        }
+
+        // Toggle cabeçalho
+        function toggleHeader() {
+            const header = document.getElementById('documentHeader');
+            const show = document.getElementById('showHeader').checked;
+            header.style.display = show ? 'flex' : 'none';
+        }
+
+        // Atualizar texto do cabeçalho
+        function updateHeaderText() {
+            const text = document.getElementById('headerText').value;
+            document.getElementById('documentHeader').textContent = text;
+        }
+
+        // Atualizar altura do cabeçalho
+        function updateHeaderHeight() {
+            const height = document.getElementById('headerHeight').value;
+            document.getElementById('documentHeader').style.height = `${height}cm`;
+        }
+
+        // Toggle rodapé
+        function toggleFooter() {
+            const footer = document.getElementById('documentFooter');
+            const show = document.getElementById('showFooter').checked;
+            footer.style.display = show ? 'flex' : 'none';
+        }
+
+        // Atualizar texto do rodapé
+        function updateFooterText() {
+            const text = document.getElementById('footerText').value;
+            document.getElementById('footerTextContent').textContent = text;
+        }
+
+        // Atualizar altura do rodapé
+        function updateFooterHeight() {
+            const height = document.getElementById('footerHeight').value;
+            document.getElementById('documentFooter').style.height = `${height}cm`;
+        }
+
+        // Atualizar numeração de página
+        function updatePageNumbering() {
+            const position = document.getElementById('pageNumbering').value;
+            const footer = document.getElementById('documentFooter');
+            const pageNumber = document.getElementById('pageNumber');
+            
+            if (position === 'none') {
+                pageNumber.style.display = 'none';
+            } else {
+                pageNumber.style.display = 'inline';
+                footer.style.justifyContent = 
+                    position === 'center' ? 'center' : 
+                    position === 'right' ? 'flex-end' : 'flex-start';
+            }
+        }
+
+        // Aplicar todas as configurações
+        function applyAllSettings() {
+            updateMargins();
+            updateFont();
+            updateTitleSize();
+            updateTextSize();
+            updateLineSpacing();
+            updateTextIndent();
+            updateHeaderHeight();
+            updateFooterHeight();
+            updatePageNumbering();
+
+            // Feedback visual
+            showNotification('✅ Todas as configurações foram aplicadas!');
+        }
+
+        // Restaurar padrão ABNT
+        function resetToABNT() {
+            document.getElementById('marginTop').value = 3;
+            document.getElementById('marginBottom').value = 2;
+            document.getElementById('marginLeft').value = 3;
+            document.getElementById('marginRight').value = 2;
+            document.getElementById('fontFamily').value = 'Arial';
+            document.getElementById('titleSize').value = 14;
+            document.getElementById('textSize').value = 12;
+            document.getElementById('lineSpacing').value = 1.5;
+            document.getElementById('textIndent').value = 1.25;
+            document.getElementById('showHeader').checked = true;
+            document.getElementById('showFooter').checked = true;
+            document.getElementById('headerHeight').value = 1.5;
+            document.getElementById('footerHeight').value = 1.5;
+            document.getElementById('pageNumbering').value = 'right';
+
+            applyAllSettings();
+            showNotification('🔄 Configurações ABNT restauradas!');
+        }
+
+        // Toggle margin indicators
+        function toggleMarginIndicators() {
+            const indicators = document.querySelectorAll('.margin-indicator');
+            marginIndicatorsVisible = !marginIndicatorsVisible;
+            indicators.forEach(indicator => {
+                indicator.style.display = marginIndicatorsVisible ? 'block' : 'none';
+            });
+        }
+
+        // Reset document content
+        function resetDocument() {
+            document.getElementById('docTitle').textContent = originalTitle;
+            document.getElementById('docParagraph').textContent = originalParagraph;
+            showNotification('📄 Texto original restaurado!');
+        }
+
+        // Exportar configurações
+        function exportSettings() {
+            const settings = {
+                margens: {
+                    superior: document.getElementById('marginTop').value,
+                    inferior: document.getElementById('marginBottom').value,
+                    esquerda: document.getElementById('marginLeft').value,
+                    direita: document.getElementById('marginRight').value
+                },
+                fonte: {
+                    familia: document.getElementById('fontFamily').value,
+                    tamanhoTitulo: document.getElementById('titleSize').value,
+                    tamanhoTexto: document.getElementById('textSize').value,
+                    espacamento: document.getElementById('lineSpacing').value,
+                    recuo: document.getElementById('textIndent').value
+                },
+                cabecalho: {
+                    visivel: document.getElementById('showHeader').checked,
+                    texto: document.getElementById('headerText').value,
+                    altura: document.getElementById('headerHeight').value
+                },
+                rodape: {
+                    visivel: document.getElementById('showFooter').checked,
+                    texto: document.getElementById('footerText').value,
+                    altura: document.getElementById('footerHeight').value,
+                    numeracao: document.getElementById('pageNumbering').value
+                }
+            };
+
+            const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'configuracoes-abnt.json';
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showNotification('💾 Configurações exportadas!');
+        }
+
+        // Mostrar notificação
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-6 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-bounce';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'none';
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.5s';
+                setTimeout(() => notification.remove(), 500);
+            }, 2000);
+        }
+
+        // Feedback rápido e discreto para mudanças automáticas
+        let feedbackTimeout;
+        function showQuickFeedback(message) {
+            clearTimeout(feedbackTimeout);
+            
+            let feedback = document.getElementById('quickFeedback');
+            if (!feedback) {
+                feedback = document.createElement('div');
+                feedback.id = 'quickFeedback';
+                feedback.className = 'fixed bottom-6 right-6 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg z-50 text-sm transition-opacity';
+                document.body.appendChild(feedback);
+            }
+            
+            feedback.textContent = '✓ ' + message;
+            feedback.style.opacity = '1';
+            
+            feedbackTimeout = setTimeout(() => {
+                feedback.style.opacity = '0';
+            }, 1500);
+        }
+
+        // Toolbar functionality
+        document.getElementById('toolbarFontSelect')?.addEventListener('change', (e) => {
+            const font = e.target.value;
+            const title = document.getElementById('docTitle');
+            const paragraphs = document.querySelectorAll('.doc-paragraph');
+            title.style.fontFamily = font;
+            paragraphs.forEach(p => p.style.fontFamily = font);
+            
+            // Sincronizar com o painel de controle
+            document.getElementById('fontFamily').value = font;
+            showQuickFeedback('Fonte alterada para ' + font);
+        });
+
+        document.getElementById('fontSizeSelect')?.addEventListener('change', (e) => {
+            const size = e.target.value;
+            // Determinar se é título ou texto baseado na seleção
+            const selection = window.getSelection();
+            if (selection.anchorNode) {
+                const element = selection.anchorNode.parentElement;
+                if (element.classList.contains('doc-title') || element.id === 'docTitle') {
+                    document.getElementById('titleSize').value = size;
+                    updateTitleSize();
+                } else {
+                    document.getElementById('textSize').value = size;
+                    updateTextSize();
+                }
+            }
+        });
+
+        document.getElementById('styleSelect')?.addEventListener('change', (e) => {
+            const title = document.getElementById('docTitle');
+            if (e.target.value === 'title') {
+                title.style.fontWeight = 'bold';
+                title.style.fontSize = document.getElementById('titleSize').value + 'pt';
+            } else {
+                title.style.fontWeight = 'normal';
+                title.style.fontSize = document.getElementById('textSize').value + 'pt';
+            }
+        });
+
+        // Alignment buttons
+        const alignButtons = {
+            'alignLeftBtn': 'left',
+            'alignCenterBtn': 'center',
+            'alignRightBtn': 'right',
+            'alignJustifyBtn': 'justify'
+        };
+
+        Object.keys(alignButtons).forEach(btnId => {
+            document.getElementById(btnId)?.addEventListener('click', function() {
+                const paragraphs = document.querySelectorAll('.doc-paragraph');
+                paragraphs.forEach(p => p.style.textAlign = alignButtons[btnId]);
+                
+                // Update active state
+                Object.keys(alignButtons).forEach(id => {
+                    document.getElementById(id)?.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Text formatting buttons
+        document.getElementById('boldBtn')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.execCommand('bold', false, null);
+            this.classList.toggle('active');
+            document.getElementById('editableContent').focus();
+        });
+
+        document.getElementById('italicBtn')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.execCommand('italic', false, null);
+            this.classList.toggle('active');
+            document.getElementById('editableContent').focus();
+        });
+
+        document.getElementById('underlineBtn')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.execCommand('underline', false, null);
+            this.classList.toggle('active');
+            document.getElementById('editableContent').focus();
+        });
+
+        // Detectar formatação ativa ao selecionar texto
+        document.getElementById('editableContent')?.addEventListener('mouseup', updateFormatButtons);
+        document.getElementById('editableContent')?.addEventListener('keyup', updateFormatButtons);
+
+        function updateFormatButtons() {
+            const boldBtn = document.getElementById('boldBtn');
+            const italicBtn = document.getElementById('italicBtn');
+            const underlineBtn = document.getElementById('underlineBtn');
+
+            if (boldBtn) {
+                boldBtn.classList.toggle('active', document.queryCommandState('bold'));
+            }
+            if (italicBtn) {
+                italicBtn.classList.toggle('active', document.queryCommandState('italic'));
+            }
+            if (underlineBtn) {
+                underlineBtn.classList.toggle('active', document.queryCommandState('underline'));
+            }
+        }
+
+        // Highlight editable areas on hover
+        const editableElements = document.querySelectorAll('[contenteditable="true"]');
+        editableElements.forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.outline = '2px dashed rgba(66, 133, 244, 0.3)';
+                this.style.outlineOffset = '4px';
+            });
+            element.addEventListener('mouseleave', function() {
+                if (this !== document.activeElement) {
+                    this.style.outline = 'none';
+                }
+            });
+            element.addEventListener('focus', function() {
+                this.style.outline = '2px solid rgba(66, 133, 244, 0.5)';
+                this.style.outlineOffset = '4px';
+            });
+            element.addEventListener('blur', function() {
+                this.style.outline = 'none';
+            });
+        });
+
+        // Inicializar ao carregar a página
+        window.addEventListener('load', () => {
+            setupLiveUpdates();
+            // Aplicar configurações iniciais
+            updateMargins();
+            updateFont();
+            updateTitleSize();
+            updateTextSize();
+            updateLineSpacing();
+            updateTextIndent();
+            updateHeaderHeight();
+            updateFooterHeight();
+            updatePageNumbering();
+
+            // Show tooltip on first load
+            setTimeout(() => {
+                const tooltip = document.createElement('div');
+                tooltip.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-6 rounded-xl shadow-2xl z-50 text-center max-w-md';
+                tooltip.innerHTML = `
+                    <div class="text-2xl mb-3">🎉</div>
+                    <div class="text-xl font-bold mb-3">Bem-vindo ao Guia Interativo!</div>
+                    <div class="text-sm mb-4">
+                        <strong>✨ Atualização Automática Ativada!</strong><br><br>
+                        Todas as alterações que você fizer no <strong>Painel de Controle</strong> 
+                        serão aplicadas <strong>instantaneamente</strong> no documento.<br><br>
+                        Experimente ajustar as margens, fonte, cabeçalho e rodapé!
+                    </div>
+                    <button onclick="this.parentElement.remove()" class="bg-white text-blue-600 px-6 py-2 rounded-lg font-bold hover:bg-blue-50 transition">
+                        Começar! 🚀
+                    </button>
+                `;
+                document.body.appendChild(tooltip);
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>
